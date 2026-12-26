@@ -1092,11 +1092,11 @@ function kv(o, label){var h='<div class="table-wrap" style="max-height:none"><ta
   return h+'</tbody></table></div>';}
 function listCell(a){return (a||[]).map(esc).join("<br>");}
 (function(){
-  byId("votesLead").textContent=V.dataset+". "+V.method;
+  byId("votesLead").innerHTML='Voting totals and episcopal roll calls on <em>Pastor Aeternus</em> from the preliminary ballot (13 July 1870), the minority abstention letter (17 July 1870), and the solemn public session (18 July 1870), alongside national concordat and church-state context from Mansi 52\u201353 and Cuthbert Butler\u2019s <em>The Vatican Council</em>.';
   var vt=V.vote_totals, h="";
   h+='<div class="kpis">';
   var j13=vt.july_13_1870_general_congregation_85, j17=vt.july_17_1870_minority_letter, j18=vt.july_18_1870_public_session_4;
-  [["13 July: votes cast",j13.votes_cast],["13 July: placet",j13.placet],["13 July: non placet",j13.non_placet],["13 July: placet iuxta modum",j13.placet_iuxta_modum],["17 July: letter A signatures",j17.signatures],["18 July: present",j18.present],["18 July: placet",j18.placet],["18 July: non placet",j18.non_placet]].forEach(function(p){h+='<div class="kpi"><div class="n">'+esc(p[1])+'</div><div class="l">'+esc(p[0])+'</div></div>';});
+  [["13 July: Votes Cast",j13.votes_cast],["13 July: Placet",j13.placet],["13 July: Non Placet",j13.non_placet],["13 July: Placet iuxta modum",j13.placet_iuxta_modum],["17 July: Letter A Signatures",j17.signatures],["18 July: Present",j18.present],["18 July: Placet",j18.placet],["18 July: Non Placet",j18.non_placet]].forEach(function(p){h+='<div class="kpi"><div class="n">'+esc(p[1])+'</div><div class="l">'+esc(p[0])+'</div></div>';});
   h+='</div>';
   h+='<div class="charts"><div class="panel"><h3>13 July 1870 — 85th General Congregation</h3>'+kv(j13)+'</div><div class="panel"><h3>17 July 1870 — Minority Letter</h3>'+kv(j17)+'</div><div class="panel"><h3>18 July 1870 — 4th Public Session</h3>'+kv(j18)+'</div></div>';
   h+='<div class="panel"><h3>Coverage Statement</h3>'+kv(V.coverage_statement)+'</div>';
