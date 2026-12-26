@@ -467,6 +467,81 @@ html[data-theme="light"] .group-jump button:hover,html[data-theme="light"] .grou
   .group{scroll-margin-top:64px}
 }
 @media print{ #glossaryModal,.glossary-btn,.group-jump{display:none!important} }
+
+/* ---------- Major Events Chronological Timeline ---------- */
+.major-events{margin:22px 0 8px}
+.me-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:10px 12px;background:var(--paper2);border:1px solid var(--line);border-radius:12px}
+.me-filters .me-flabel{font-size:calc(11.5px * var(--fs));letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.me-filters button{border:1px solid var(--gold);background:var(--goldsoft);color:var(--crimson2);border-radius:999px;padding:6px 13px;font-size:calc(13px * var(--fs));font-weight:600;min-height:36px;line-height:1.25}
+.me-filters button:hover,.me-filters button:focus-visible{border-color:var(--crimson)}
+.me-filters button[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.me-filters .me-count{margin-left:auto;font-size:calc(12.5px * var(--fs));color:var(--muted)}
+.me-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;font-size:calc(12.5px * var(--fs));color:var(--muted)}
+.me-legend span{display:inline-flex;align-items:center;gap:6px}
+.me-type{display:inline-block;border-radius:999px;padding:1px 9px;font-size:calc(11.5px * var(--fs));font-weight:700;letter-spacing:.03em;border:1px solid transparent;white-space:nowrap}
+.me-type.council,.me-dot.council{background:#e6edf6;color:#1f3a5f;border-color:#b9c8dc}
+.me-type.document,.me-dot.document{background:#f3e6e6;color:#6b1a1a;border-color:#e0c4c4}
+.me-type.crisis,.me-dot.crisis{background:#fbeed3;color:#6e4a10;border-color:#e2c890}
+.me-type.landmark,.me-dot.landmark{background:#e6f0e6;color:#24502a;border-color:#bcd6bd}
+.me-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1px solid}
+.me-era{margin:18px 0 6px;font-family:var(--serif);font-size:calc(17px * var(--fs));color:var(--crimson)}
+.me-era .me-era-n{font-family:var(--sans);font-size:calc(12.5px * var(--fs));color:var(--muted);font-weight:400;margin-left:6px}
+.me-list{position:relative;list-style:none;margin:0;padding:0 0 0 26px}
+.me-list:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:3px;background:var(--gold);border-radius:2px}
+.me-item{position:relative;margin:0 0 10px}
+.me-item:before{content:"";position:absolute;left:-23px;top:14px;width:13px;height:13px;border-radius:50%;background:var(--paper2);border:3px solid var(--crimson);box-sizing:border-box}
+.me-item.council:before{border-color:#3b5b86}
+.me-item.document:before{border-color:#7a1c1c}
+.me-item.crisis:before{border-color:#b0842f}
+.me-item.landmark:before{border-color:#3f7a46}
+.me-card{display:block;width:100%;text-align:left;background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:9px 12px;color:var(--ink);box-shadow:var(--shadow)}
+.me-card:hover,.me-card:focus-visible{border-color:var(--gold);background:var(--hover)}
+.me-item.council .me-card{border-left-color:#3b5b86}
+.me-item.document .me-card{border-left-color:#7a1c1c}
+.me-item.crisis .me-card{border-left-color:#b0842f}
+.me-item.landmark .me-card{border-left-color:#3f7a46}
+.me-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.me-date{font-family:var(--serif);font-weight:700;color:var(--crimson);font-size:calc(14.5px * var(--fs))}
+.me-title{display:block;margin-top:3px;font-weight:600;overflow-wrap:anywhere}
+.me-note{display:block;margin-top:2px;color:var(--muted);font-size:calc(13px * var(--fs));overflow-wrap:anywhere}
+.me-ids{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.me-id{font-family:var(--serif);font-size:calc(12px * var(--fs));border:1px solid var(--line);background:var(--alt);color:var(--link);border-radius:6px;padding:1px 7px}
+.me-vimark{display:flex;align-items:center;gap:10px;margin:20px 0 4px;font-family:var(--serif);font-weight:700;color:#fff;letter-spacing:.02em}
+.me-vimark span{background:var(--crimson);border:2px solid var(--gold);border-radius:999px;padding:4px 14px;font-size:calc(14px * var(--fs));white-space:nowrap}
+.me-vimark:before,.me-vimark:after{content:"";flex:1;border-top:2px dashed var(--gold)}
+.me-empty{color:var(--muted);font-style:italic}
+html[data-theme="dark"] .me-filters button{background:#2e2620;border-color:#8a7048;color:#ecc48f}
+html[data-theme="dark"] .me-filters button[aria-pressed="true"]{background:#7a3030;border-color:#7a3030;color:#fff}
+html[data-theme="dark"] .me-type.council{background:#24303f;color:#b9d3f2;border-color:#3f5570}
+html[data-theme="dark"] .me-type.document{background:#3b2a2a;color:#f0cfae;border-color:#6a4848}
+html[data-theme="dark"] .me-type.crisis{background:#4a3d1f;color:#f0d48a;border-color:#7a6530}
+html[data-theme="dark"] .me-type.landmark{background:#233526;color:#bfe0c2;border-color:#3f6444}
+html[data-theme="dark"] .me-item:before{background:#211e1b}
+html[data-theme="dark"] .me-item.council:before{border-color:#8fb0dc}
+html[data-theme="dark"] .me-item.document:before{border-color:#d98a8a}
+html[data-theme="dark"] .me-item.crisis:before{border-color:#d4b27a}
+html[data-theme="dark"] .me-item.landmark:before{border-color:#8cc493}
+html[data-theme="dark"] .me-vimark span{background:#7a3030;color:#fff}
+html[data-theme="light"] .me-filters button{background:#f1f3f6;border-color:#b9c3d1;color:#1f3a5f}
+html[data-theme="light"] .me-filters button[aria-pressed="true"]{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+@media (max-width:640px){
+  .me-filters{padding:8px;gap:6px}
+  .me-filters .me-flabel{flex:1 1 100%;margin:0 0 2px}
+  .me-filters button{min-height:42px;flex:1 1 calc(33% - 6px);padding:7px 8px}
+  .me-filters .me-count{flex:1 1 100%;margin-left:0}
+  .me-list{padding-left:20px}
+  .me-list:before{left:6px}
+  .me-item:before{left:-20px}
+  .me-card{padding:8px 10px}
+  .me-vimark span{white-space:normal;text-align:center}
+}
+@media print{
+  .me-filters{display:none!important}
+  .me-card{box-shadow:none!important;border:1px solid #999!important;break-inside:avoid;page-break-inside:avoid}
+  .me-item{break-inside:avoid;page-break-inside:avoid}
+  .me-vimark span{background:#fff!important;color:#000!important;border:2px solid #000!important}
+  .me-list:before{background:#000!important}
+}
 </style>
 </head>
 <body>
@@ -610,6 +685,21 @@ html[data-theme="light"] .group-jump button:hover,html[data-theme="light"] .grou
     <p class="lead">Distributions computed from the recorded classifications of the 115 entries.</p>
     <div class="kpis" id="kpis"></div>
     <div class="charts" id="charts"></div>
+    <section class="major-events" id="majorEvents" aria-labelledby="majorEventsTitle">
+      <h3 id="majorEventsTitle" style="margin-top:24px">Major Events Chronological Timeline</h3>
+      <p class="lead">Councils, papal documents, crises, and theological landmarks from the 1st century to 2024, with the start and end dates of each council. Select any milestone to open its database entry.</p>
+      <div class="me-filters" id="meFilters" role="group" aria-label="Filter major events by type">
+        <span class="me-flabel">Show</span>
+        <button type="button" data-me-filter="All" aria-pressed="true">All</button>
+        <button type="button" data-me-filter="Council" aria-pressed="false">Councils</button>
+        <button type="button" data-me-filter="Document" aria-pressed="false">Documents</button>
+        <button type="button" data-me-filter="Crisis" aria-pressed="false">Crises</button>
+        <button type="button" data-me-filter="Landmark" aria-pressed="false">Landmarks</button>
+        <span class="me-count" id="meCount" aria-live="polite"></span>
+      </div>
+      <div class="me-legend" aria-hidden="true"><span><i class="me-dot council"></i>Council</span><span><i class="me-dot document"></i>Document</span><span><i class="me-dot crisis"></i>Crisis</span><span><i class="me-dot landmark"></i>Landmark</span></div>
+      <div id="majorEventsBody"></div>
+    </section>
     <h3 style="margin-top:24px">Chronological Evolution Timeline</h3>
     <p class="lead">All 115 entries arranged chronologically from the 1st century to the present. Node colors mark Pre-Vatican I, Vatican I, and Post-Vatican I eras; select any node to preview.</p>
     <div class="chrono">
@@ -1339,7 +1429,53 @@ var stickTimer=null;
 window.addEventListener("resize", function(){ clearTimeout(stickTimer); stickTimer=setTimeout(stickIdentifiers,120); });
 
 /* ---------- init ---------- */
-renderExplore(); renderTax(); renderMatrix(); renderRetro(); renderCompareBar(); renderChrono(); stickIdentifiers();
+
+/* ---------- Major Events Chronological Timeline ---------- */
+var MAJOR_EVENTS=[{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"33 AD","type":"Landmark","title":"Founding of the Catholic Church","note":"Christ’s promise of the keys to Peter (<em>Matthew<\/em> 16:18–19), and Pentecost.","ids":["P1-SCR-01"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"c. 49","type":"Council","title":"Council of Jerusalem (<em>Acts<\/em> 15)","note":"Peter, James, and a synodal decision of the apostles and elders.","ids":["P1-SCR-05"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"c. 96","type":"Document","title":"<em>1 Clement<\/em>","note":"The church of Rome writes to Corinth.","ids":["P1-PAT-01"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"c. 180 / c. 190","type":"Landmark","title":"Irenaeus, <em>Against Heresies<\/em> III.3.2, and Pope Victor I’s Quartodeciman dispute","note":"Rome’s “preeminent authority,” and Victor’s dispute over the date of Easter.","ids":["P1-PAT-03","P1-PAT-04"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"251–256","type":"Crisis","title":"St. Cyprian (<em>De unitate<\/em> 4) and the rebaptism controversy with Pope Stephen I","note":"Unity of the Church and the dispute over baptism conferred by heretics.","ids":["P1-PAT-06"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"20 May – 25 July 325; c. 343","type":"Council","title":"First Council of Nicaea (Canon 6) and Council of Sardica (c. 343; Canons 3–5)","note":"Nicaea’s Canon 6 on the ancient privileges of sees; Sardica’s canons on appeals referred to the bishop of Rome.","ids":["P1-PAT-07"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"355–358","type":"Crisis","title":"Exile and crisis of Pope Liberius","note":"Liberius’s exile, his subscription, and the rivalry with Felix.","ids":["P1-CRS-03"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"May – July 381","type":"Council","title":"First Council of Constantinople (Canon 3)","note":"Canon 3 gives Constantinople honorary precedence after Rome.","ids":["P1-PAT-08"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"8 October – 1 November 451","type":"Council","title":"Council of Chalcedon","note":"Leo I’s <em>Tome<\/em> acclaimed; Canon 28 rejected by Leo I.","ids":["P1-PAT-08","P1-PAT-10"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"494; c. 501–502","type":"Document","title":"Gelasius I, <em>Duo sunt<\/em> (494), and the Symmachan forgeries (c. 501–502)","note":"The two powers, and the forged maxim <em>Prima Sedes a nemine iudicatur<\/em>.","ids":["P1-PAT-11"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"519","type":"Document","title":"Formula of Hormisdas","note":"Ends the Acacian Schism.","ids":["P1-PAT-12"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"5 May – 2 June 553","type":"Council","title":"Second Council of Constantinople","note":"Pope Vigilius and the Three Chapters.","ids":["P1-CRS-05"]},{"era":"Early Church & Patristic Councils (1st–8th c.)","date":"7 November 680 – 16 September 681","type":"Council","title":"Third Council of Constantinople","note":"Agatho’s letter; condemnation of Honorius I, confirmed by Leo II in 682.","ids":["P1-CRS-06","P1-PAT-15"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"20–24 December 1046","type":"Council","title":"Synod of Sutri","note":"Benedict IX, Sylvester III, and Gregory VI.","ids":["P2-REF-02"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"March 1075","type":"Document","title":"Gregory VII, <em>Dictatus Papae<\/em>","note":"Twenty-seven propositions on papal authority entered in Gregory VII’s register.","ids":["P2-REF-03"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"c. 1140","type":"Landmark","title":"Gratian, <em>Decretum<\/em>","note":"D. 40 c. 6 (<em>Si papa<\/em>) on a pope who deviates from the faith.","ids":["P2-CAN-01"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"c. 1188–1215","type":"Landmark","title":"Huguccio, <em>Summa Decretorum<\/em>, and Johannes Teutonicus, <em>Glossa Ordinaria<\/em>","note":"Decretist commentary on a pope <em>a fide devius<\/em>.","ids":["P2-CAN-02","P2-CAN-03"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"1261–1273","type":"Landmark","title":"St. Thomas Aquinas on papal doctrinal authority","note":"Papal authority in defining faith, and public correction of prelates.","ids":["P2-SCH-01"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"c. 1279–1280","type":"Landmark","title":"Peter John Olivi, <em>Quaestio de infallibilitate<\/em>","note":"An early scholastic treatment of papal infallibility.","ids":["P2-SCH-03"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"18 November 1302","type":"Document","title":"Boniface VIII, <em>Unam sanctam<\/em>","note":"Submission to the Roman Pontiff declared necessary for salvation.","ids":["P2-CRS-01"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"1323–1324","type":"Document","title":"John XXII, <em>Cum inter nonnullos<\/em> (1323) and <em>Quia quorundam<\/em> (1324)","note":"The poverty controversy and the binding force of earlier papal definitions.","ids":["P2-CRS-02"]},{"era":"High Medieval Canonists & Crises (11th–14th c.)","date":"1331–1336","type":"Crisis","title":"Beatific Vision controversy under John XXII","note":"Benedict XII settles the question in <em>Benedictus Deus<\/em> (29 January 1336).","ids":["P2-CRS-03"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"1378–1417","type":"Crisis","title":"Outbreak of the Great Western Schism","note":"Rival claimants in Rome and Avignon, later joined by the Pisan line.","ids":["P3-SCH-01"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"25 March – 7 August 1409","type":"Council","title":"Council of Pisa","note":"Deposition of Gregory XII and Benedict XIII and election of Alexander V.","ids":["P3-CON-01"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"5 November 1414 – 22 April 1418","type":"Council","title":"Council of Constance","note":"<em>Haec sancta<\/em> (6 April 1415) and <em>Frequens<\/em> (9 October 1417); election of Martin V.","ids":["P3-CON-02","P3-CON-03"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"23 July 1431 – 25 April 1449","type":"Council","title":"Council of Basel","note":"Clash with Eugene IV; the “Three Truths” (1439).","ids":["P3-CON-04"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"8 January 1438 – 1445","type":"Council","title":"Council of Ferrara–Florence","note":"<em>Laetentur caeli<\/em> (6 July 1439), the definition of Roman primacy.","ids":["P3-RES-01"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"18 January 1460","type":"Document","title":"Pius II, <em>Execrabilis<\/em>","note":"Condemns appeals from the pope to a future general council.","ids":["P3-RES-02"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"14 January 1505","type":"Document","title":"Julius II, <em>Cum tam divino<\/em>","note":"On simoniacal papal elections; confirmed at Lateran V (16 February 1513).","ids":["P3-RES-03"]},{"era":"Great Schism, Conciliarism & Restoration (1378–1517)","date":"3 May 1512 – 16 March 1517","type":"Council","title":"Fifth Lateran Council","note":"Session 11 (19 December 1516) abrogates the Pragmatic Sanction (<em>Pastor aeternus<\/em>).","ids":["P3-RES-04"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"1511–1512","type":"Landmark","title":"Cardinal Cajetan OP, <em>De comparatione auctoritatis Papae et Concilii<\/em>","note":"A Thomist defence of papal authority against conciliarism.","ids":["P4-THO-01"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"15 February 1559","type":"Document","title":"Paul IV, <em>Cum ex apostolatus officio<\/em>","note":"On heretics and schismatics, including those raised to the papacy.","ids":["P4-MAG-01"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"1586–1593","type":"Landmark","title":"St. Robert Bellarmine SJ, <em>De Romano Pontifice<\/em>","note":"Bellarmine’s treatment of a pope who falls into heresy.","ids":["P4-JES-01"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"1621; 1640s","type":"Landmark","title":"Francisco Suárez SJ, <em>De Fide<\/em> (1621), and John of St. Thomas OP (Disp. II, Art. III, 1640s)","note":"Whether one who is truly pope can fall into heresy.","ids":["P4-JES-02","P4-THO-04"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"19 March 1682; 4 August 1690","type":"Crisis","title":"Four Gallican Articles (1682) and Alexander VIII, <em>Inter multiplices<\/em> (1690)","note":"The Gallican Declaration and its condemnation by Alexander VIII.","ids":["P4-GAL-02","P4-MAG-02"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"18–28 September 1786","type":"Council","title":"Synod of Pistoia","note":"Diocesan synod under Scipio de’ Ricci.","ids":["P4-FEB-02"]},{"era":"Counter-Reformation, Thomists & Gallicanism (1511–1794)","date":"28 August 1794","type":"Document","title":"Pius VI, <em>Auctorem fidei<\/em>","note":"Condemns propositions of the Synod of Pistoia.","ids":["P4-FEB-02"]},{"era":"Vatican I & Reception (1864–1875)","date":"8 December 1864","type":"Document","title":"Pius IX, <em>Quanta cura<\/em> and the <em>Syllabus of Errors<\/em>","note":"Encyclical and appended syllabus of condemned propositions.","ids":["P5-MAG-01"]},{"era":"Vatican I & Reception (1864–1875)","date":"8 December 1869 – suspended 20 October 1870","type":"Council","title":"First Vatican Council","note":"<em>Pastor Aeternus<\/em> promulgated 18 July 1870; council suspended by <em>Postquam Dei munere<\/em>.","ids":["P5-CON-02","P5B-UNF-01"]},{"era":"Vatican I & Reception (1864–1875)","date":"27 November 1869; 22 February 1870","type":"Document","title":"<em>Multiplices inter<\/em> and the procedural decree of 22 February 1870","note":"Procedural decrees of Vatican I.","ids":["P5B-PRC-01"]},{"era":"Vatican I & Reception (1864–1875)","date":"5 & 11 July 1870","type":"Landmark","title":"Official <em>Relationes<\/em> of Bishop Zinelli (Chapter 3) and Bishop Gasser (Chapter 4)","note":"Explanations of <em>Pastor Aeternus<\/em> given on behalf of the Deputation on the Faith.","ids":["P5-CON-01","P5-CON-03"]},{"era":"Vatican I & Reception (1864–1875)","date":"13, 17 & 18 July 1870","type":"Landmark","title":"<em>Pastor Aeternus<\/em> votes and solemn promulgation (18 July)","note":"Preliminary ballot (13 July), minority abstention letter (17 July), and public session (18 July).","ids":["P5B-VOT-01","P5-CON-02"]},{"era":"Vatican I & Reception (1864–1875)","date":"20 October 1870","type":"Document","title":"<em>Postquam Dei munere<\/em>","note":"Suspension of Vatican I.","ids":["P5B-UNF-01"]},{"era":"Vatican I & Reception (1864–1875)","date":"1871–1875","type":"Landmark","title":"Reception of Vatican I: Fessler (1871), Newman’s <em>Letter to the Duke of Norfolk<\/em> (1875), and the German Bishops with <em>Mirabilis illa constantia<\/em> (1875)","note":"Early interpretations of the council’s definition.","ids":["P5-REC-01","P5-REC-02","P5-REC-03"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"27 May 1917","type":"Document","title":"1917 Code of Canon Law","note":"Promulgated 27 May 1917; in force 19 May 1918.","ids":["P6-MAN-02"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"12 August & 1 November 1950","type":"Document","title":"Pius XII, <em>Humani generis<\/em> and <em>Munificentissimus Deus<\/em>","note":"Encyclical on theology, and the definition of the Assumption.","ids":["P6-MAN-03"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"11 October 1962 – 8 December 1965","type":"Council","title":"Second Vatican Council","note":"<em>Lumen gentium<\/em> Chapter III and the <em>Nota explicativa praevia<\/em> (21 November 1964).","ids":["P6-V2-01"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"1 November 1970","type":"Landmark","title":"Formation of the SSPX","note":"Canonical erection of the Society of Saint Pius X by Bishop François Charrière of Lausanne, Geneva and Fribourg.","ids":["P6-CMP-02","P6-CMP-06"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"21 November 1974","type":"Landmark","title":"Archbishop Lefebvre’s Declaration","note":"Statement of fidelity to Catholic Rome and refusal of a Rome of neo-Modernist tendency.","ids":["P6-CMP-02"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"1979","type":"Landmark","title":"<em>Cahiers de Cassiciacum<\/em>","note":"Guérard des Lauriers OP sets out the sedeprivationist (Cassiciacum) thesis.","ids":["P6-CMP-05"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"25 January 1983","type":"Document","title":"1983 Code of Canon Law","note":"Promulgated by John Paul II.","ids":["P6-V2-02"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"30 June & 2 July 1988","type":"Crisis","title":"Écône episcopal consecrations (30 June 1988) and John Paul II, <em>Ecclesia Dei<\/em> (2 July 1988)","note":"Consecrations by Archbishop Lefebvre, followed by the motu proprio <em>Ecclesia Dei<\/em>.","ids":["P6-CMP-02","P6-CMP-03"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"1990–1998","type":"Document","title":"CDF <em>Donum veritatis<\/em> (24 May 1990), <em>Ut unum sint<\/em> (25 May 1995), and <em>Ad tuendam fidem<\/em> (18 May 1998)","note":"The ecclesial vocation of the theologian, the Petrine ministry, and canon 750 §2.","ids":["P6-V2-03","P6-V2-04"]},{"era":"Post-Vatican I to Present (1917–2024)","date":"13 June 2024","type":"Document","title":"Dicastery for Promoting Christian Unity, <em>The Bishop of Rome<\/em>","note":"Study document on primacy and synodality in ecumenical dialogue.","ids":["P6-V2-05"]}];
+var meFilter="All";
+function renderMajorEvents(){
+  var body=byId("majorEventsBody"); if(!body) return;
+  var h="", era=null, shown=0, markerDone=false;
+  MAJOR_EVENTS.forEach(function(m){
+    if(meFilter!=="All" && m.type!==meFilter) return;
+    if(!markerDone && m.era.indexOf("Vatican I & Reception")===0){
+      if(era!==null) h+="</ol>";
+      h+='<div class="me-vimark" role="separator" aria-label="Vatican I (1869–1870)"><span>Vatican I (1869–1870)</span></div>';
+      markerDone=true; era=null;
+    }
+    if(m.era!==era){
+      if(era!==null) h+="</ol>";
+      era=m.era;
+      var n=MAJOR_EVENTS.filter(function(x){return x.era===era && (meFilter==="All"||x.type===meFilter);}).length;
+      h+='<h4 class="me-era">'+esc(era)+'<span class="me-era-n">'+n+(n===1?" milestone":" milestones")+'</span></h4><ol class="me-list">';
+    }
+    shown++;
+    var tc=m.type.toLowerCase();
+    var ids=m.ids.filter(function(id){return !!entryById(id);});
+    var primary=ids[0]||"";
+    h+='<li class="me-item '+tc+'"><button type="button" class="me-card" data-major="'+esc(primary)+'" aria-label="'+esc(m.date+": "+m.title.replace(/<[^>]+>/g,"")+". Open entry "+primary)+'">';
+    h+='<span class="me-top"><span class="me-date">'+esc(m.date)+'</span><span class="me-type '+tc+'">'+esc(m.type)+'</span></span>';
+    h+='<span class="me-title">'+m.title+'</span>';
+    if(m.note) h+='<span class="me-note">'+m.note+'</span>';
+    h+='<span class="me-ids">'+ids.map(function(id){return '<span class="me-id">'+esc(id)+'</span>';}).join("")+'</span>';
+    h+='</button></li>';
+  });
+  if(era!==null) h+="</ol>";
+  if(!shown) h='<p class="me-empty">No milestones of this type.</p>';
+  body.innerHTML=h;
+  var total=MAJOR_EVENTS.length;
+  byId("meCount").textContent=(meFilter==="All"?"Showing all "+total+" milestones":"Showing "+shown+" of "+total+" milestones");
+  document.querySelectorAll("#meFilters [data-me-filter]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-me-filter")===meFilter?"true":"false"); });
+}
+document.querySelectorAll("#meFilters [data-me-filter]").forEach(function(b){
+  b.addEventListener("click", function(){ meFilter=b.getAttribute("data-me-filter"); renderMajorEvents(); });
+});
+document.addEventListener("click", function(ev){
+  var mb=ev.target.closest("[data-major]");
+  if(mb && mb.getAttribute("data-major")){ openDetail(mb.getAttribute("data-major")); }
+});
+
+renderExplore(); renderTax(); renderMatrix(); renderRetro(); renderCompareBar(); renderChrono(); renderMajorEvents(); stickIdentifiers();
 (function(){
   var hsh=decodeURIComponent(location.hash||"");
   if(hsh.indexOf("#entry=")===0){ jumpToEntry(hsh.slice(7)); }
