@@ -438,6 +438,35 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
   body.printing-modal #detailModal .card, body.printing-modal #detailModal .card-body{break-inside:auto;page-break-inside:auto}
   body.printing-modal #detailModal .card-head{padding:0 0 6px}
 }
+/* ---------- clarity upgrades: group jump bar, group scope notes, Key Terms glossary ---------- */
+.group-jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:10px 12px;background:var(--paper2);border:1px solid var(--line);border-radius:12px}
+.group-jump .gj-label{font-size:calc(11.5px * var(--fs));letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-right:4px}
+.group-jump button{border:1px solid var(--gold);background:var(--goldsoft);color:var(--crimson2);border-radius:999px;padding:6px 13px;font-size:calc(13px * var(--fs));font-weight:600;min-height:36px;line-height:1.25;max-width:100%;text-align:left}
+.group-jump button:hover,.group-jump button:focus-visible{background:var(--crimson);border-color:var(--crimson);color:#fff}
+.group-jump button .gj-id{font-family:var(--serif);font-weight:700}
+.group{scroll-margin-top:76px}
+.group-scope{margin:-4px 0 12px;color:var(--muted);font-size:calc(13.5px * var(--fs));font-style:italic}
+html[data-theme="dark"] .group-jump button{background:#2e2620;border-color:#8a7048;color:#ecc48f}
+html[data-theme="dark"] .group-jump button:hover,html[data-theme="dark"] .group-jump button:focus-visible{background:#7a3030;border-color:#7a3030;color:#fff}
+html[data-theme="light"] .group-jump button{background:#f1f3f6;border-color:#b9c3d1;color:#1f3a5f}
+html[data-theme="light"] .group-jump button:hover,html[data-theme="light"] .group-jump button:focus-visible{background:#1f3a5f;border-color:#1f3a5f;color:#fff}
+.glossary-btn{border:1px solid rgba(232,211,168,.6);border-radius:999px;background:rgba(0,0,0,.14);color:#fbf6ec;padding:6px 14px;font-size:calc(13px * var(--fs));font-weight:600;min-height:34px}
+.glossary-btn:hover,.glossary-btn[aria-expanded="true"]{background:#f3e3c2;color:#5e1414}
+#glossaryModal .modal-box{max-width:860px}
+.gloss-intro{margin:0 0 12px;color:var(--muted);font-size:calc(13.5px * var(--fs))}
+.gloss-list{margin:0;display:grid;grid-template-columns:1fr;gap:10px}
+.gloss-item{background:var(--paper2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;break-inside:avoid}
+.gloss-item dt{font-family:var(--serif);font-weight:700;color:var(--crimson);font-size:calc(16px * var(--fs));margin:0 0 3px;overflow-wrap:anywhere}
+.gloss-item dd{margin:0;color:var(--body2);overflow-wrap:anywhere}
+@media (min-width:769px){ .gloss-list{grid-template-columns:1fr 1fr} }
+@media (max-width:768px){
+  .group-jump{padding:8px;gap:6px}
+  .group-jump .gj-label{flex:1 1 100%;margin:0 0 2px}
+  .group-jump button{min-height:42px;flex:1 1 calc(50% - 6px);padding:7px 10px}
+  .glossary-btn{min-height:40px}
+  .group{scroll-margin-top:64px}
+}
+@media print{ #glossaryModal,.glossary-btn,.group-jump{display:none!important} }
 </style>
 </head>
 <body>
@@ -462,6 +491,7 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
         <button type="button" data-font-set="md" aria-pressed="true" aria-label="Default text" title="Default text">A</button>
         <button type="button" class="fs-lg" data-font-set="lg" aria-pressed="false" aria-label="Large text" title="Large text">A+</button>
       </div>
+      <button type="button" class="glossary-btn" id="glossaryBtn" aria-haspopup="dialog" aria-controls="glossaryModal" aria-expanded="false">📖 Key Terms</button>
     </div>
   </div>
 </header>
@@ -528,6 +558,14 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
       </div>
       <div class="toolbar"><span class="count" id="tCount"></span><button class="btn" id="tClear">Clear Filters</button><button class="btn" id="tExpand">Expand all</button><button class="btn" id="tCollapse">Collapse all</button></div>
     </div>
+    <nav class="group-jump" id="groupJump" aria-label="Jump to a theory group">
+      <span class="gj-label">Jump to group</span>
+      <button type="button" data-group-jump="A"><span class="gj-id">Group A:</span> Heresy &amp; Loss of Office</button>
+      <button type="button" data-group-jump="B"><span class="gj-id">Group B:</span> Infallibility &amp; Authority</button>
+      <button type="button" data-group-jump="C"><span class="gj-id">Group C:</span> Resistance</button>
+      <button type="button" data-group-jump="D"><span class="gj-id">Group D:</span> Vatican I</button>
+      <button type="button" data-group-jump="E"><span class="gj-id">Group E:</span> Contemporary Camps</button>
+    </nav>
     <div id="taxBody"></div>
     <div id="taxUnassigned"></div>
   </section>
@@ -556,7 +594,7 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
 
   <section class="view" id="view-retro" role="tabpanel" hidden>
     <h2 class="view-title">Retrojection Audit (Phase 6)</h2>
-    <p class="lead">The retrojection audit recorded for each of the 16 Phase 6 entries, comparing modern claims with the earlier primary texts as described in the research files.</p>
+    <p class="lead">Audit of all 16 Post-Vatican I and contemporary entries, comparing modern claims against the earlier primary sources they cite.</p>
     <div class="panel">
       <div class="filters">
         <label class="wide">Search<input type="search" id="rq" placeholder="Search retrojection audits…"></label>
@@ -573,7 +611,7 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
     <div class="kpis" id="kpis"></div>
     <div class="charts" id="charts"></div>
     <h3 style="margin-top:24px">Chronological Evolution Timeline</h3>
-    <p class="lead">Entries arranged by phase from the 1st century to the present, in the order recorded in each phase file. Node colours mark the recorded Pre-Vatican I, Vatican I (council period) and Post-Vatican I grouping. Click a node for a preview.</p>
+    <p class="lead">All 115 entries arranged chronologically from the 1st century to the present. Node colors mark Pre-Vatican I, Vatican I, and Post-Vatican I eras; select any node to preview.</p>
     <div class="chrono">
       <div class="chrono-scroll"><div class="chrono-track" id="chronoTrack"></div></div>
       <div class="chrono-legend"><span><i style="background:#8a9bb5"></i>Pre-Vatican I</span><span><i style="background:#b08d57"></i>Vatican I (council period)</span><span><i style="background:#7a1c1c"></i>Post-Vatican I</span><span>Dashed lines mark the start of the Vatican I council period and of the post-Vatican I entries.</span></div>
@@ -586,6 +624,7 @@ td.stick-col,th.stick-col{box-shadow:1px 0 0 var(--line)}
 <div class="compare-bar" id="compareBar" aria-live="polite"><div class="compare-inner"><strong style="color:#7a1c1c;font-family:Georgia,serif">Compare:</strong><span id="comparePins"></span><button class="btn" id="compareOpen">Compare Side-by-Side</button><button class="btn" id="compareClear">Clear</button><span class="note" id="compareHint"></span></div></div>
 <div class="modal" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="modal-box"><div class="modal-head"><h2 id="compareTitle">Side-by-Side Comparison</h2><div class="modal-tools"><button class="btn" type="button" data-print-modal="compareModal" title="Print or save this comparison as PDF">🖨 Print / PDF</button><button class="btn" data-close="compareModal">Close ✕</button></div></div><div class="modal-body" id="compareBody"></div></div></div>
 <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-label="Entry details"><div class="modal-box"><div class="modal-head"><h2 id="detailTitle">Entry</h2><div class="modal-tools"><button class="btn" type="button" data-print-modal="detailModal" title="Print or save this entry as PDF">🖨 Print / PDF</button><button class="btn" data-close="detailModal">Close ✕</button></div></div><div class="modal-body" id="detailBody"></div></div></div>
+<div class="modal" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle"><div class="modal-box"><div class="modal-head"><h2 id="glossaryTitle">Key Terms</h2><div class="modal-tools"><button class="btn" type="button" data-close="glossaryModal">Close ✕</button></div></div><div class="modal-body"><p class="gloss-intro">Brief neutral definitions of recurring Latin and canonical terms used across the database.</p><dl class="gloss-list"><div class="gloss-item"><dt><em>Ex cathedra</em></dt><dd>Latin for “from the chair.” It describes a solemn definition in which the Roman Pontiff, speaking as pastor and teacher of all Christians, defines a doctrine of faith or morals to be held by the universal Church.</dd></div><div class="gloss-item"><dt><em>Pastor Aeternus</em></dt><dd>The First Dogmatic Constitution on the Church of Christ, adopted by the First Vatican Council on 18 July 1870. Its four chapters treat the institution, perpetuity, nature, and infallibility of the papal primacy.</dd></div><div class="gloss-item"><dt><em>Placet</em> / <em>Non placet</em> / <em>Placet iuxta modum</em></dt><dd>Latin voting formulas used at Vatican I. <em>Placet</em> means “it pleases” (yes), <em>non placet</em> means “it does not please” (no), and <em>placet iuxta modum</em> means approval with requested amendments.</dd></div><div class="gloss-item"><dt><em>Ipso facto</em></dt><dd>Latin for “by the fact itself.” In debates about a heretical pope, it describes the view that the office is lost automatically by the fact of heresy, without a prior judgment or sentence.</dd></div><div class="gloss-item"><dt><em>Prima Sedes a nemine iudicatur</em></dt><dd>Latin for “the First See is judged by no one.” A canonical maxim stating that the Apostolic See is not subject to judgment by any earthly authority.</dd></div><div class="gloss-item"><dt><em>Obsequium religiosum</em></dt><dd>Latin for “religious submission.” It names the religious submission of intellect and will owed to non-definitive teachings of the magisterium, as distinct from the assent of faith owed to infallibly defined doctrines.</dd></div><div class="gloss-item"><dt>Solemn vs. Ordinary Magisterium</dt><dd>The solemn (extraordinary) magisterium is definitive teaching given by a pope speaking <em>ex cathedra</em> or by an ecumenical council. The ordinary magisterium is the Church’s day-to-day teaching, which may be definitive or non-definitive.</dd></div><div class="gloss-item"><dt>Infallibility vs. Indefectibility</dt><dd>Infallibility is the charism by which a defined teaching of faith or morals is preserved from error. Indefectibility is the promise that the Church, or in some formulations the Roman See, will not fail or depart from the faith.</dd></div><div class="gloss-item"><dt>Conciliarism</dt><dd>The view, prominent during the Western Schism and the councils of Constance and Basel, that a general council holds authority over the pope and may judge him in certain cases.</dd></div><div class="gloss-item"><dt>Gallicanism</dt><dd>A set of positions associated especially with the French church that limited papal authority, including the claim that papal judgments in matters of faith are not irreformable without the consent of the Church.</dd></div><div class="gloss-item"><dt>Ultramontanism / Neo-Ultramontanism</dt><dd>Ultramontanism emphasizes the authority of the pope and of Rome (“beyond the mountains”). Neo-Ultramontanism names later maximal readings that extend papal authority or infallibility beyond the strict terms of solemn definitions.</dd></div><div class="gloss-item"><dt>Recognize-and-Resist</dt><dd>A contemporary position that recognizes the reigning pope while holding that particular non-definitive teachings, laws, or commands judged harmful to the faith may be resisted, and that rejects the claim that the see is automatically vacant.</dd></div><div class="gloss-item"><dt>Sedevacantism</dt><dd>A contemporary position holding that the Apostolic See is vacant, typically on the ground that the post-conciliar claimants to the papacy lost the office through manifest heresy.</dd></div><div class="gloss-item"><dt>Sedeprivationism (Cassiciacum Thesis)</dt><dd>A contemporary position holding that a validly elected occupant of the Apostolic See is pope <em>materialiter</em> (by designation) but not <em>formaliter</em> (lacking papal authority), so long as he does not habitually intend the good of the Church.</dd></div></dl></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 <footer>Catholic Papacy &amp; Ecclesiology Database · Compiled for <strong>The Earl of Sodor</strong> · Self-contained offline file built from the verified local research files. Verified URLs open in a new tab.</footer>
 
@@ -1004,11 +1043,11 @@ document.addEventListener("click",function(ev){
   var pm=ev.target.closest("[data-print-modal]");
   if(pm){ printPage(pm.getAttribute("data-print-modal")); }
   var cl=ev.target.closest("[data-close]");
-  if(cl){ closeModal(cl.dataset.close); }
-  if(ev.target.classList && ev.target.classList.contains("modal")){ closeModal(ev.target.id); }
+  if(cl){ if(cl.dataset.close==="glossaryModal") closeGlossary(); else closeModal(cl.dataset.close); }
+  if(ev.target.classList && ev.target.classList.contains("modal")){ if(ev.target.id==="glossaryModal") closeGlossary(); else closeModal(ev.target.id); }
 });
 document.addEventListener("keydown",function(ev){
-  if(ev.key==="Escape"){ closeModal("compareModal"); closeModal("detailModal"); }
+  if(ev.key==="Escape"){ closeModal("compareModal"); closeModal("detailModal"); closeGlossary(); }
 });
 document.addEventListener("keydown",function(ev){
   if((ev.key==="Enter"||ev.key===" ") && ev.target.matches(".card-head, .cat-head")){ev.preventDefault(); toggleFromHead(ev);}
@@ -1034,18 +1073,33 @@ function jumpToCategory(cid){
 
 /* ---------- theories ---------- */
 var T=DB.taxonomy;
-byId("taxLead").textContent = String(T.method).replace(/phase JSON files/g,"phase research files").replace(/relation_to_theory records/,"the relation label records");
+byId("taxLead").textContent = "Twenty-four neutral theory categories grouping historical and modern positions across five thematic areas, with cross-linked primary and scholarly contributors.";
 fillSelect("tgroup", T.groups.map(function(g){return [g.group_id, "Group "+g.group_id+" — "+g.title];}), "All groups");
 var rels=uniq([].concat.apply([],T.groups.map(function(g){return [].concat.apply([],g.categories.map(function(c){return c.contributors.map(function(x){return x.relation_to_theory;});}));}))).sort();
 fillSelect("trel", rels, "All relations");
 function relClass(r){r=norm(r); if(r.indexOf("reject")>=0) return "rejects"; if(r.indexOf("report")===0) return "reports"; return "";}
+var GROUP_A_ORDER=["A1","A2","A5","A3","A4","A6","A7","A8"];
+var GROUP_SCOPE={
+  A:"Positions on whether, and by what means, a pope who falls into heresy or another grave failing ceases to hold the papal office.",
+  B:"Positions on papal infallibility, the indefectibility of the Roman See or the universal Church, and the authority of papal teaching.",
+  C:"Positions on lawful resistance to a pope and on public fraternal correction that stops short of deposition.",
+  D:"Positions on whether Vatican I left its ecclesiology incomplete, and on the council's procedure, representation, and voting.",
+  E:"Post-Vatican I and contemporary camps, including the tiered magisterium, hyperpapalism, Recognize-and-Resist, Sedevacantism, and Sedeprivationism."
+};
+function orderedCategories(g){
+  if(g.group_id!=="A") return g.categories;
+  var by={}; g.categories.forEach(function(c){by[c.category_id]=c;});
+  var out=[]; GROUP_A_ORDER.forEach(function(id){ if(by[id]){out.push(by[id]); delete by[id];} });
+  g.categories.forEach(function(c){ if(by[c.category_id]) out.push(c); });
+  return out;
+}
 function renderTax(){
   var toks=tokens(byId("tq").value), fg=byId("tgroup").value, fr=byId("trel").value;
   var ncat=0, ncon=0, html="";
   T.groups.forEach(function(g){
     if(fg&&g.group_id!==fg) return;
     var gh="";
-    g.categories.forEach(function(c){
+    orderedCategories(g).forEach(function(c){
       var catHay=norm(c.category_id+" "+c.title+" "+c.neutral_descriptor);
       var cons=c.contributors.filter(function(x){
         if(fr&&x.relation_to_theory!==fr) return false;
@@ -1057,7 +1111,7 @@ function renderTax(){
       if(toks.length&&!cons.length&&!(matches(catHay,toks)&&!fr)) return;
       ncat++; ncon+=cons.length;
       var open=(toks.length||fr)?" open":"";
-      gh+='<div class="cat'+open+'" id="cat-'+esc(c.category_id)+'"><div class="cat-head" role="button" tabindex="0"><div><h3>'+esc(c.category_id)+' · '+esc(c.title)+'</h3><p>'+esc(c.neutral_descriptor)+'</p><div class="chips" style="margin-top:6px"><span class="chip">'+cons.length+' contributor'+(cons.length===1?'':'s')+(cons.length!==c.contributors.length?' of '+c.contributors.length+' contributors shown':'')+'</span></div></div><span class="chev">▶</span></div><div class="cat-body">';
+      gh+='<div class="cat'+open+'" id="cat-'+esc(c.category_id)+'"><div class="cat-head" role="button" tabindex="0"><div><h3>'+esc(c.category_id)+' · '+esc(c.title)+'</h3><p>'+esc(c.neutral_descriptor)+'</p><div class="chips" style="margin-top:6px"><span class="chip">'+cons.length+' contributor'+(cons.length===1?'':'s')+(cons.length!==c.contributors.length?' of '+c.contributors.length+' contributor'+(c.contributors.length===1?'':'s')+' shown':'')+'</span></div></div><span class="chev">▶</span></div><div class="cat-body">';
       cons.forEach(function(x){
         gh+='<div class="contrib"><div class="top"><button class="idlink" data-jump="'+esc(x.entry_id)+'" title="Open full entry">'+esc(x.entry_id)+'</button><span class="rel '+relClass(x.relation_to_theory)+'">'+esc(x.relation_to_theory)+'</span><span class="note">Phase '+esc(x.phase)+' · '+esc(x.date_range)+'</span></div>';
         gh+='<p><strong>'+esc(x.author_or_source)+'</strong></p><p>'+esc(x.factual_note)+'</p>';
@@ -1067,12 +1121,27 @@ function renderTax(){
       });
       gh+='</div></div>';
     });
-    if(gh) html+='<div class="group"><div class="group-head"><span class="gid">'+esc(g.group_id)+'</span><h3 style="margin:0">'+esc(g.title)+'</h3></div>'+gh+'</div>';
+    if(gh) html+='<section class="group" id="tax-group-'+esc(g.group_id)+'" aria-label="Group '+esc(g.group_id)+'"><div class="group-head"><span class="gid">'+esc(g.group_id)+'</span><h3 style="margin:0">'+esc(g.title)+'</h3></div>'+(GROUP_SCOPE[g.group_id]?'<p class="group-scope">'+esc(GROUP_SCOPE[g.group_id])+'</p>':'')+gh+'</section>';
   });
   byId("taxBody").innerHTML=html||'<p class="note">No categories match.</p>';
-  byId("tCount").textContent=ncat+" categories · "+ncon+" contributor rows";
+  byId("tCount").textContent=ncat+(ncat===1?" category · ":" categories · ")+ncon+(ncon===1?" contributor row":" contributor rows");
 }
 ["tq","tgroup","trel"].forEach(function(id){byId(id).addEventListener("input",renderTax);byId(id).addEventListener("change",renderTax);});
+document.querySelectorAll("[data-group-jump]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var gid=b.getAttribute("data-group-jump");
+    var el=byId("tax-group-"+gid);
+    if(!el){
+      /* A group filter or search is hiding this group: clear the filters so it can be reached. */
+      byId("tq").value=""; byId("tgroup").value=""; byId("trel").value="";
+      renderTax();
+      el=byId("tax-group-"+gid);
+    }
+    if(!el) return;
+    var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  });
+});
 byId("tClear").addEventListener("click",function(){byId("tq").value="";byId("tgroup").value="";byId("trel").value="";renderTax();});
 byId("tExpand").addEventListener("click",function(){document.querySelectorAll("#taxBody .cat").forEach(function(c){c.classList.add("open");});});
 byId("tCollapse").addEventListener("click",function(){document.querySelectorAll("#taxBody .cat").forEach(function(c){c.classList.remove("open");});});
@@ -1217,6 +1286,23 @@ applyTheme(document.documentElement.getAttribute("data-theme")||storeGet(THEME_K
 applyFontSize(document.documentElement.getAttribute("data-font-size")||storeGet(FONT_KEY), false);
 
 /* ---------- print / save as PDF ---------- */
+
+/* ---------- Key Terms glossary ---------- */
+var glossaryReturnFocus=null;
+function openGlossary(){
+  glossaryReturnFocus=document.activeElement;
+  byId("glossaryModal").classList.add("show");
+  byId("glossaryBtn").setAttribute("aria-expanded","true");
+  var cb=byId("glossaryModal").querySelector("[data-close]"); if(cb) cb.focus({preventScroll:true});
+}
+function closeGlossary(){
+  var m=byId("glossaryModal"); if(!m.classList.contains("show")) return;
+  m.classList.remove("show");
+  byId("glossaryBtn").setAttribute("aria-expanded","false");
+  if(glossaryReturnFocus && glossaryReturnFocus.focus) glossaryReturnFocus.focus({preventScroll:true});
+}
+byId("glossaryBtn").addEventListener("click", openGlossary);
+
 function clearPrintMode(){ document.body.classList.remove("printing-modal"); document.body.removeAttribute("data-print-modal"); }
 function printPage(modalId){
   clearPrintMode();
